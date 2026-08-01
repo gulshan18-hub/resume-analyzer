@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer - Job Match Score</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Resume Analyzer</h1>
+            <p class="subtitle">See how well your resume matches the job you want</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <form id="analyzeForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="resume">Upload Your Resume</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="resume" name="resume" accept=".pdf,.docx,.doc" required>
+                            <span class="file-label">Choose PDF or DOCX file</span>
+                        </div>
+                        <small>Supported formats: PDF, DOCX</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobDescription">Paste Job Description</label>
+                        <textarea id="jobDescription" name="job_description" rows="8" placeholder="Paste the full job description here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-analyze">Analyze Resume</button>
+                </form>
+            </div>
+
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing your resume...</p>
+            </div>
+
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <div class="score-container">
+                    <div class="score-card">
+                        <div class="score-value" id="overallScore">--</div>
+                        <div class="score-label">Match Score</div>
+                        <div class="match-level" id="matchLevel">--</div>
+                    </div>
+                </div>
+
+                <div class="details-container">
+                    <div class="details-card">
+                        <h3>Resume Information</h3>
+                        <div class="info-row">
+                            <span class="label">Email:</span>
+                            <span id="resumeEmail" class="value">--</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Phone:</span>
+                            <span id="resumePhone" class="value">--</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Skills Found:</span>
+                            <div id="resumeSkills" class="skill-tags">
+                                <!-- Skills will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="details-card">
+                        <h3>Job Match Analysis</h3>
+                        <div class="match-breakdown">
+                            <div class="match-item matched">
+                                <h4>✓ Matched Skills</h4>
+                                <div id="matchedSkills" class="skill-tags">
+                                    <!-- Matched skills will be populated here -->
+                                </div>
+                            </div>
+                            <div class="match-item missing">
+                                <h4>📌 Missing Skills</h4>
+                                <div id="missingSkills" class="skill-tags">
+                                    <!-- Missing skills will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="details-card">
+                        <h3>Recommendations</h3>
+                        <ul id="recommendations" class="recommendations-list">
+                            <!-- Recommendations will be populated here -->
+                        </ul>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-new-analysis" onclick="resetForm()">Analyze Another Resume</button>
+            </div>
+
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-message">
+                    <span class="error-icon">⚠️</span>
+                    <span id="errorText">An error occurred</span>
+                </div>
+                <button type="button" class="btn-retry" onclick="resetForm()">Try Again</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Resume Analyzer v1.0 | Helping you land the job</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
